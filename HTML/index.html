@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f79fc2"><title>DOG RACE</title><link rel="stylesheet" href="../CSS/style.css"><script defer src="../JS/script.js"></script></head>
+<body data-page="home">
+<!-- ==================== 1. 首页 HTML ==================== -->
+<main id="home-screen" class="home" aria-label="Home"><div id="scene" class="scene" aria-busy="true">
+<canvas id="cover" width="1672" height="941" role="img" aria-label="DOG RACE — Seven and Milk Tea"></canvas>
+<!-- 点击 START GAME，在同一个 HTML 内切换到下方角色选择区。 -->
+<button id="start-game" type="button" class="start-game" data-next-page="#characters" aria-label="START GAME" disabled><span class="sr-only">START GAME</span></button>
+<button id="music" type="button" class="music" aria-label="Turn music on" aria-pressed="false">♪ MUSIC OFF</button>
+</div></main>
+<!-- ==================== 2. 角色选择 HTML ==================== -->
+<main id="character-screen" class="character-page" aria-label="Character selection" hidden><section class="character-scene" id="character-scene" aria-label="Choose your dog" aria-busy="true">
+<canvas id="character-canvas" width="1672" height="941" role="img" aria-label="Seven and Milk Tea character selection"></canvas>
+<a class="back hotspot" href="#home" aria-label="Back to home"><span class="sr-only">BACK</span></a>
+<div role="radiogroup" aria-label="Choose your dog" id="dog-options">
+ <button class="choice hotspot choice-seven" type="button" role="radio" data-character="seven" aria-label="Seven, loves flying discs" aria-checked="true" tabindex="0" disabled><span class="sr-only">Seven</span></button>
+ <button class="choice hotspot choice-milk" type="button" role="radio" data-character="milk" aria-label="Milk Tea, loves tennis balls" aria-checked="false" tabindex="-1" disabled><span class="sr-only">Milk Tea</span></button>
+</div>
+<!-- GO opens the race with the selected dog. -->
+<button id="go" class="go hotspot" type="button" data-next-page="" aria-label="GO with Seven" disabled><span class="sr-only">GO</span></button>
+<p id="selection-status" class="sr-only" role="status" aria-live="polite"></p>
+<p id="ready-message" class="ready-message" role="status" hidden></p>
+</section></main>
+<!-- ==================== 3. Race: one lane, your selected dog ==================== -->
+<main id="race-screen" class="race-page" aria-label="Dog race" hidden>
+ <section class="race-stage" aria-label="Single lane runner">
+  <canvas id="race-canvas" width="1280" height="720" aria-label="Your selected dog running through the pink park"></canvas>
+  <header class="race-hud">
+   <div class="race-score"><strong id="racer-name">Seven</strong><span id="bone-score" aria-label="Bones collected">0 / 5</span></div>
+   <div class="race-progress" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="race-progress-fill"></span><span class="finish-squares" aria-hidden="true"></span></div>
+   <time id="race-time">00:00</time>
+   <button id="race-pause" class="race-small" type="button" aria-label="Pause race">Ⅱ</button>
+  </header>
+  <aside id="race-camera-card" class="race-camera-card" aria-label="Live camera and gesture feedback">
+   <div class="race-camera-image"><video id="race-video" autoplay muted playsinline aria-label="Your live camera, mirrored"></video><canvas id="race-skeleton" width="640" height="360" aria-hidden="true"></canvas><p id="race-camera-empty">CAMERA OFF</p><span id="race-camera-live" hidden>LIVE</span></div>
+   <p id="race-camera-status" role="status">Choose a control mode</p>
+   <div class="race-signals"><span id="body-signal">BODY —</span><span id="mouth-signal">MOUTH —</span><span id="jump-signal">JUMP —</span></div>
+  </aside>
+  <p id="race-announcement" class="race-announcement" aria-live="polite" hidden></p>
+  <div class="race-controls" aria-label="Game controls"><span id="race-mode-label">YOUR DOG, YOUR ADVENTURE</span><button id="race-jump" type="button">↑ JUMP <small>SPACE</small></button><button id="race-eat" type="button">EAT <small>F</small></button></div>
+  <div id="race-overlay" class="race-overlay">
+   <section id="race-dialog" class="race-dialog" role="dialog" aria-modal="true" aria-labelledby="race-dialog-title" tabindex="-1">
+    <p class="race-eyebrow" id="race-dialog-eyebrow">A LITTLE PARK ADVENTURE</p>
+    <h1 id="race-dialog-title">Ready, Seven?</h1>
+    <p id="race-dialog-copy">A one-minute course. Five bones to eat, two boosts to catch, and four obstacles to jump!</p>
+    <div id="race-setup">
+     <div class="race-mode-buttons"><button id="race-enable-camera" class="race-primary" type="button">USE CAMERA</button><button id="race-manual-mode" class="race-secondary" type="button">KEYBOARD / TOUCH</button></div>
+     <p id="race-setup-status" role="status">Choose how you want to play.</p>
+     <div class="race-how"><p><b>JUMP</b> Raise both hands or bring your palms together.</p><p><b>EAT</b> Open your mouth when a bone reaches your dog. Close and reopen for the next bone.</p><p><b>BOOST</b> Jump up to catch the golden lightning!</p></div>
+     <button id="race-start" class="race-primary race-wide" type="button" disabled>LET’S RUN!</button>
+    </div>
+    <div id="race-paused" hidden><p id="race-pause-copy">Take a little breather.</p><button id="race-resume" class="race-primary race-wide" type="button">KEEP RUNNING</button><button id="race-recalibrate" class="race-secondary race-wide" type="button">CHECK CAMERA</button></div>
+    <div id="race-results" hidden><div class="race-result-stats"><span><strong id="result-bones">0 / 5</strong>BONES</span><span><strong id="result-time">00:00</strong>TIME</span><span><strong id="result-jumps">0 / 4</strong>CLEAR JUMPS</span></div><button id="race-again" class="race-primary race-wide" type="button">RUN AGAIN</button></div>
+    <button id="race-change-dog" class="race-text" type="button">← CHANGE DOG</button>
+   </section>
+  </div>
+ </section>
+</main>
+
+<button id="global-music" class="global-music" type="button" aria-label="Turn music on" aria-pressed="false" hidden>♪ MUSIC OFF</button>
+</body></html>
